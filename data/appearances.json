@@ -1713,35 +1713,6 @@
     "timestamps": null
   },
   {
-    "id": "clown-academia-subathon-d22",
-    "title": null,
-    "date": "2023-12-28",
-    "activities": [
-      "Gaming",
-      "Subathon"
-    ],
-    "games": [
-      "Keep Talking and Nobody Explodes"
-    ],
-    "collab_partners": [
-      "Camila",
-      "Neuro-sama"
-    ],
-    "appearance_weight": "Partial",
-    "summary": null,
-    "safari": true,
-    "vods": [
-      {
-        "vod_title": "CLOWN ACADEMIA [SUBATHON] (Day 22)(Part 2)",
-        "streamer": "Camila",
-        "video_id": "fEzl9ktQsWg",
-        "timestamp_seconds": 1227,
-        "timestamp_end_seconds": 14982
-      }
-    ],
-    "timestamps": null
-  },
-  {
     "id": "confession-koko",
     "title": "Koko confesses to Vedal",
     "date": "2024-01-06",
