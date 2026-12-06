@@ -1304,6 +1304,31 @@
     "timestamps": null
   },
   {
+    "id": "bao-scratch-call-in",
+    "title": null,
+    "date": "2023-10-11",
+    "activities": [
+      "Just Chatting"
+    ],
+    "games": [],
+    "collab_partners": [
+      "Bao"
+    ],
+    "appearance_weight": "Cameo",
+    "summary": "Bao calls Vedal to have him review her brand new game which she made in Scratch, a programming platform for children.",
+    "safari": false,
+    "vods": [
+      {
+        "vod_title": "Programming with Bao",
+        "streamer": "Bao",
+        "video_id": "6Krcewjo1zw",
+        "timestamp_seconds": 1503,
+        "timestamp_end_seconds": 1970
+      }
+    ],
+    "timestamps": null
+  },
+  {
     "id": "risk-of-rain-2-camila",
     "title": null,
     "date": "2023-11-01",
