@@ -2661,6 +2661,33 @@
     "timestamps": null
   },
   {
+    "id": "deadlock-anny",
+    "title": "not_anny Deadlock with Vedal",
+    "date": "2024-09-06",
+    "activities": [
+      "Gaming"
+    ],
+    "games": [
+      "Deadlock"
+    ],
+    "collab_partners": [
+      "Anny"
+    ],
+    "appearance_weight": "Full",
+    "summary": null,
+    "safari": true,
+    "vods": [
+      {
+        "vod_title": "Unknown VOD Title",
+        "streamer": "Anny",
+        "video_id": "GIHE8sJ2lXE",
+        "timestamp_seconds": 0,
+        "timestamp_end_seconds": 13564
+      }
+    ],
+    "timestamps": null
+  },
+  {
     "id": "interview-layna-postraid",
     "title": "Layna Interviews Vedal After a Raid",
     "date": "2024-09-16",
