@@ -33,8 +33,6 @@ Contributions are welcome! There are a few ways you can help:
 
 ### Currently missing / hard to find VODs
 
-#### Sightings that use clips as substitute VODs currently
-
 - Vedal plays Overwatch with Anny (not_anny stream, 2024-03-01)
 - Day 1 of Mega's Birthday Subathon 2025 — Vedal fixes her timer (2025-07-27)
 - Layna interviews Vedal after getting raided (2024-09-16)
@@ -42,10 +40,6 @@ Contributions are welcome! There are a few ways you can help:
 - Camila's My Clown Academia: Day 11 Part 2 *(not on her VODs channel)*
 - Koko Just Chatting streams: March 29th 2023, January 6th 2024, March 24th 2024, April 22nd 2024, April 29th 2024
 - AlexVoid Development streams: April 25th 2024, June 7th 2024, October 27th 2024, November 24th 2024
-
-#### Sightings that are missing completely
-
-- not_anny September 4th 2024 stream
 
 ### Vedal sighting criteria
 
