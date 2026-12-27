@@ -230,6 +230,9 @@ button { cursor: pointer; border: none; background: none; font-family: inherit; 
   background: var(--bg-card);
   border: 1px solid var(--border);
 }
+.gap-row--ongoing {
+  border-color: var(--border-strong);
+}
 .gap-rank {
   font-family: var(--font-mono);
   font-size: 11px;

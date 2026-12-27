@@ -208,6 +208,7 @@ async function init() {
   let   safariCount    = 0;
 
   const SAFARI_LAUNCH = '2023-09-04';
+  const DEBUT_DATE    = '2023-03-08';
 
   data.forEach(entry => {
     const year = entry.date ? entry.date.slice(0, 4) : 'Unknown';
@@ -238,30 +239,35 @@ async function init() {
     byWeight[entry.appearance_weight] = (byWeight[entry.appearance_weight] || 0) + 1;
   });
 
-  // ── Average gap between consecutive sightings per year ─────
-  const byYearGap = {};  // year → avg days between consecutive sightings
-  const yearDatedEntries = {};  // year → sorted array of date strings
-  data.forEach(entry => {
-    if (!entry.date) return;
-    const year = entry.date.slice(0, 4);
-    if (!yearDatedEntries[year]) yearDatedEntries[year] = [];
-    yearDatedEntries[year].push(entry.date);
-  });
-  Object.entries(yearDatedEntries).forEach(([year, dates]) => {
-    dates.sort();
-    if (dates.length < 2) return; // need at least 2 sightings to compute a gap
-    const gaps = [];
-    for (let i = 1; i < dates.length; i++) {
-      const diff = (new Date(dates[i]) - new Date(dates[i - 1])) / 86400000;
-      if (diff > 0) gaps.push(diff); // skip same-day sightings
-    }
-    if (gaps.length) byYearGap[year] = parseFloat((gaps.reduce((a, b) => a + b, 0) / gaps.length).toFixed(1));
+  // ── Average gap per year: period length ÷ (sightings + 1) ───
+  // N sightings split a period into N + 1 gaps (the wait before the first,
+  // the gaps in between, and the wait after the last), so that's the divisor.
+  const DAY_MS      = 86400000;
+  const now         = new Date();
+  const currentYear = now.getFullYear();
+  const todayUTC    = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const debutUTC    = new Date(DEBUT_DATE).getTime();
+  const debutYear   = Number(DEBUT_DATE.slice(0, 4));
+
+  const byYearGap = {};  // year → avg days per gap
+  Object.entries(byYear).forEach(([year, { count }]) => {
+    if (year === 'Unknown') return;
+    const y     = Number(year);
+    const start = y === debutYear   ? debutUTC : Date.UTC(y, 0, 1);
+    const end   = y === currentYear ? todayUTC : Date.UTC(y, 11, 31);
+    const periodDays = (end - start) / DAY_MS + 1; // inclusive of both ends
+    byYearGap[year] = parseFloat((periodDays / (count + 1)).toFixed(1));
   });
 
   // ── Longest gaps between consecutive sightings (top 5) ─────
   const datedEntries = data
     .filter(e => e.date)
     .sort((a, b) => a.date.localeCompare(b.date));
+
+  const lastEntry = datedEntries[datedEntries.length - 1] || null;
+  const daysSinceLastSighting = lastEntry
+    ? Math.floor((Date.now() - new Date(lastEntry.date)) / 86400000)
+    : null;
 
   const allGaps = [];
   for (let i = 1; i < datedEntries.length; i++) {
@@ -270,15 +276,14 @@ async function init() {
     const days = (new Date(curr.date) - new Date(prev.date)) / 86400000;
     if (days > 0) allGaps.push({ days, from: prev, to: curr });
   }
+
+  // The still-open gap between the last sighting and today
+  if (lastEntry && daysSinceLastSighting > 0) {
+    allGaps.push({ days: daysSinceLastSighting, from: lastEntry, to: null, ongoing: true });
+  }
+
   allGaps.sort((a, b) => b.days - a.days);
   const topGapsRaw = allGaps.slice(0, 5);
-
-  const lastSightingDate = datedEntries.length
-    ? new Date(datedEntries[datedEntries.length - 1].date)
-    : null;
-  const daysSinceLastSighting = lastSightingDate
-    ? Math.floor((Date.now() - lastSightingDate) / 86400000)
-    : null;
 
   function fmtDate(dateStr) {
     // Adding T12:00:00 avoids timezone-related off-by-one day issues
@@ -367,7 +372,7 @@ async function init() {
       <div class="chart-card">
         <div>
           <div class="chart-title">Avg. time gap per year</div>
-          <div class="chart-subtitle">Average number of days between consecutive Vedal sightings by year</div>
+          <div class="chart-subtitle">Days in the year divided by the amount of sightings</div>
         </div>
         <div class="chart-wrap"><canvas id="c-year-gap"></canvas></div>
       </div>
@@ -383,7 +388,7 @@ async function init() {
       </div>
       <div class="gap-list">
         ${topGapsRaw.map((g, i) => `
-          <div class="gap-row">
+          <div class="gap-row${g.ongoing ? ' gap-row--ongoing' : ''}">
             <div class="gap-rank">${i + 1}</div>
             <div class="gap-days">${g.days}<span class="gap-days-label">d</span></div>
             <div class="gap-dates-mobile">
@@ -400,10 +405,10 @@ async function init() {
               <div class="gap-date-block">
                 <div class="gap-date-inner">
                   <span class="gap-date">
-                    <span class="date-long">${fmtDate(g.to.date)}</span>
-                    <span class="date-short">${fmtDateShort(g.to.date)}</span>
+                    <span class="date-long">${g.ongoing ? 'Now' : fmtDate(g.to.date)}</span>
+                    <span class="date-short">${g.ongoing ? 'Now' : fmtDateShort(g.to.date)}</span>
                   </span>
-                  <span class="gap-pseudo mobile-hide">${makePseudoTitle(g.to)}</span>
+                  <span class="gap-pseudo mobile-hide">${g.ongoing ? 'None' : makePseudoTitle(g.to)}</span>
                 </div>
               </div>
             </div>
