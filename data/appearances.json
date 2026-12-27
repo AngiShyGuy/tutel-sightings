@@ -3472,6 +3472,65 @@
     "timestamps": null
   },
   {
+    "id": "collab-org-cerber",
+    "title": null,
+    "date": "2025-10-07",
+    "activities": [
+      "Just Chatting"
+    ],
+    "games": [],
+    "collab_partners": [
+      "Cerber"
+    ],
+    "appearance_weight": "Cameo",
+    "summary": "Vedal rings up Cerber at the start of her stream to quickly organize a Planet Zoo collab for the upcoming Saturday.",
+    "safari": false,
+    "vods": [
+      {
+        "vod_title": " GAMING & GAMBA & GORDON wheyyyy!!! ૮ ・ﻌ・ა 💜🦴",
+        "streamer": "Cerber",
+        "video_id": "-U8_p0dnf6A",
+        "timestamp_seconds": 765,
+        "timestamp_end_seconds": 821
+      }
+    ],
+    "timestamps": null
+  },
+  {
+    "id": "abandoned-archive-cerber",
+    "title": null,
+    "date": "2025-10-13",
+    "activities": [
+      "Gaming"
+    ],
+    "games": [
+      "Abandoned Archive"
+    ],
+    "collab_partners": [
+      "Cerber"
+    ],
+    "appearance_weight": "Partial",
+    "summary": null,
+    "safari": false,
+    "vods": [
+      {
+        "vod_title": "GAMER DAWG HOURS ૮ ・ﻌ・ა 💜🦴",
+        "streamer": "Cerber",
+        "video_id": "9hLUJ_q1QzE",
+        "timestamp_seconds": 7071,
+        "timestamp_end_seconds": 7116
+      },
+      {
+        "vod_title": "GAMER DAWG HOURS ૮ ・ﻌ・ა 💜🦴",
+        "streamer": "Cerber",
+        "video_id": "9hLUJ_q1QzE",
+        "timestamp_seconds": 18844,
+        "timestamp_end_seconds": 21725
+      }
+    ],
+    "timestamps": null
+  },
+  {
     "id": "collab-planning-camila",
     "title": null,
     "date": "2025-10-30",
