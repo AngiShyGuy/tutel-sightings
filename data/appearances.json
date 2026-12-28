@@ -3395,6 +3395,31 @@
     "timestamps": null
   },
   {
+    "id": "car-lesson-cerber",
+    "title": null,
+    "date": "2025-08-15",
+    "activities": [
+      "Just Chatting"
+    ],
+    "games": [],
+    "collab_partners": [
+      "Cerber"
+    ],
+    "appearance_weight": "Cameo",
+    "summary": "Vedal tries to teach Cerber how to drive a manual car in The Long Drive.",
+    "safari": false,
+    "vods": [
+      {
+        "vod_title": " I'm done drinking for good! from now on I'm drinking for evil 🍹 CERBATHON DAY 53 💜🦴",
+        "streamer": "Cerber",
+        "video_id": "6fO6zcxBwck",
+        "timestamp_seconds": 12653,
+        "timestamp_end_seconds": 13528
+      }
+    ],
+    "timestamps": null
+  },
+  {
     "id": "prank-call-pokemon-camila",
     "title": null,
     "date": "2025-08-29",
